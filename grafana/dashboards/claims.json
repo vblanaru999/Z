@@ -24,10 +24,10 @@
           "rawQuery": true
         },
         "includeAll": true,
-        "allValue": "%",
-        "multi": true,
+        "allValue": "0",
+        "multi": false,
         "refresh": 1,
-        "current": { "selected": true, "text": ["All"], "value": ["$__all"] }
+        "current": { "selected": true, "text": "All", "value": "$__all" }
       }
     ]
   },
@@ -83,7 +83,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type)"
+          "rawQueryString": "SELECT COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND (0 IN ($claim_type) OR claim_type_id IN ($claim_type))"
         }
       ],
       "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
@@ -108,7 +108,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT COALESCE(SUM(fee_amount_cents), 0) / 100.0 AS fees_usd FROM claims WHERE fee_amount_cents IS NOT NULL AND datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type)"
+          "rawQueryString": "SELECT COALESCE(SUM(fee_amount_cents), 0) / 100.0 AS fees_usd FROM claims WHERE fee_amount_cents IS NOT NULL AND datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND (0 IN ($claim_type) OR claim_type_id IN ($claim_type))"
         }
       ],
       "fieldConfig": { "defaults": { "unit": "currencyUSD", "color": { "mode": "fixed", "fixedColor": "purple" } }, "overrides": [] },
@@ -169,7 +169,7 @@
           "queryType": "time series",
           "rawQuery": true,
           "format": "time_series",
-          "rawQueryString": "SELECT CAST(strftime('%s', date(occurred_at)) AS INTEGER) AS time, ct.label AS metric, COUNT(*) AS value FROM claims c JOIN claim_types ct ON ct.id = c.claim_type_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND c.claim_type_id IN ($claim_type) GROUP BY date(c.occurred_at), ct.label ORDER BY time"
+          "rawQueryString": "SELECT CAST(strftime('%s', date(occurred_at)) AS INTEGER) AS time, ct.label AS metric, COUNT(*) AS value FROM claims c JOIN claim_types ct ON ct.id = c.claim_type_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND (0 IN ($claim_type) OR c.claim_type_id IN ($claim_type)) GROUP BY date(c.occurred_at), ct.label ORDER BY time"
         }
       ],
       "fieldConfig": { "defaults": { "custom": { "drawStyle": "bars", "stacking": { "mode": "normal" }, "fillOpacity": 60 } }, "overrides": [] },
@@ -191,7 +191,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT CASE status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' WHEN 'resolved' THEN 'Resolved' WHEN 'waived' THEN 'Waived' ELSE status END AS status, COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type) GROUP BY status ORDER BY claims DESC"
+          "rawQueryString": "SELECT CASE status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' WHEN 'resolved' THEN 'Resolved' WHEN 'waived' THEN 'Waived' ELSE status END AS status, COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND (0 IN ($claim_type) OR claim_type_id IN ($claim_type)) GROUP BY status ORDER BY claims DESC"
         }
       ],
       "fieldConfig": { "defaults": {}, "overrides": [] },
@@ -215,7 +215,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT d.name AS driver, COUNT(*) AS claims FROM claims c JOIN drivers d ON d.id = c.driver_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND c.claim_type_id IN ($claim_type) GROUP BY d.id ORDER BY claims DESC LIMIT 10"
+          "rawQueryString": "SELECT d.name AS driver, COUNT(*) AS claims FROM claims c JOIN drivers d ON d.id = c.driver_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND (0 IN ($claim_type) OR c.claim_type_id IN ($claim_type)) GROUP BY d.id ORDER BY claims DESC LIMIT 10"
         }
       ],
       "fieldConfig": { "defaults": { "color": { "mode": "continuous-BlPu" }, "min": 0 }, "overrides": [] },
@@ -239,7 +239,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT ct.label AS claim_type, COUNT(c.id) AS claims, SUM(CASE WHEN c.status IN ('recorded', 'warning_sent', 'fee_applied') THEN 1 ELSE 0 END) AS open, COALESCE(SUM(c.fee_amount_cents), 0) / 100.0 AS fees_usd FROM claim_types ct LEFT JOIN claims c ON c.claim_type_id = ct.id AND datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') WHERE ct.id IN ($claim_type) GROUP BY ct.id ORDER BY claims DESC"
+          "rawQueryString": "SELECT ct.label AS claim_type, COUNT(c.id) AS claims, SUM(CASE WHEN c.status IN ('recorded', 'warning_sent', 'fee_applied') THEN 1 ELSE 0 END) AS open, COALESCE(SUM(c.fee_amount_cents), 0) / 100.0 AS fees_usd FROM claim_types ct LEFT JOIN claims c ON c.claim_type_id = ct.id AND datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') WHERE (0 IN ($claim_type) OR ct.id IN ($claim_type)) GROUP BY ct.id ORDER BY claims DESC"
         }
       ],
       "fieldConfig": {
@@ -264,7 +264,7 @@
           "queryType": "table",
           "rawQuery": true,
           "format": "table",
-          "rawQueryString": "SELECT c.id AS claim, d.name AS driver, ct.label AS claim_type, c.order_reference AS order_ref, c.occurred_at AS occurred, CASE c.status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' END AS status, c.fee_amount_cents / 100.0 AS fee_usd FROM claims c JOIN drivers d ON d.id = c.driver_id JOIN claim_types ct ON ct.id = c.claim_type_id WHERE c.status IN ('recorded', 'warning_sent', 'fee_applied') AND c.claim_type_id IN ($claim_type) ORDER BY c.occurred_at ASC LIMIT 200"
+          "rawQueryString": "SELECT c.id AS claim, d.name AS driver, ct.label AS claim_type, c.order_reference AS order_ref, c.occurred_at AS occurred, CASE c.status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' END AS status, c.fee_amount_cents / 100.0 AS fee_usd FROM claims c JOIN drivers d ON d.id = c.driver_id JOIN claim_types ct ON ct.id = c.claim_type_id WHERE c.status IN ('recorded', 'warning_sent', 'fee_applied') AND (0 IN ($claim_type) OR c.claim_type_id IN ($claim_type)) ORDER BY c.occurred_at ASC LIMIT 200"
         }
       ],
       "fieldConfig": {
