@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Claim
+    orgId: 1
+    folder: Claim
+    type: file
+    disableDeletion: true
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/dashboards

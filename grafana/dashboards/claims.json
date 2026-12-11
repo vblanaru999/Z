@@ -1,0 +1,298 @@
+{
+  "uid": "claim-overview",
+  "title": "Claims overview",
+  "description": "Driver delivery-procedure claims, read directly from the Claim app's SQLite database.",
+  "tags": ["claim", "operations"],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "claim_type",
+        "label": "Claim type",
+        "type": "query",
+        "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+        "definition": "SELECT label AS __text, id AS __value FROM claim_types ORDER BY id",
+        "query": {
+          "queryType": "table",
+          "rawQueryString": "SELECT label AS __text, CAST(id AS TEXT) AS __value FROM claim_types ORDER BY id",
+          "rawQuery": true
+        },
+        "includeAll": true,
+        "allValue": "%",
+        "multi": true,
+        "refresh": 1,
+        "current": { "selected": true, "text": ["All"], "value": ["$__all"] }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Open claims",
+      "description": "Recorded, warning sent, or fee applied (not yet resolved or waived). Not filtered by time.",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT COUNT(*) AS open_claims FROM claims WHERE status IN ('recorded', 'warning_sent', 'fee_applied')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 10 },
+              { "color": "red", "value": 25 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Claims recorded (time range)",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type)"
+        }
+      ],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Fees applied (time range)",
+      "description": "Sum of contract fees applied to claims that occurred in the time range.",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT COALESCE(SUM(fee_amount_cents), 0) / 100.0 AS fees_usd FROM claims WHERE fee_amount_cents IS NOT NULL AND datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type)"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "color": { "mode": "fixed", "fixedColor": "purple" } }, "overrides": [] },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Failed warning emails (all time)",
+      "description": "Emails whose send failed. The claim stays Recorded until the warning is sent.",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT COUNT(*) AS failed FROM emails WHERE status = 'failed'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Claims per day by type",
+      "gridPos": { "h": 9, "w": 14, "x": 0, "y": 4 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "time series",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawQueryString": "SELECT CAST(strftime('%s', date(occurred_at)) AS INTEGER) AS time, ct.label AS metric, COUNT(*) AS value FROM claims c JOIN claim_types ct ON ct.id = c.claim_type_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND c.claim_type_id IN ($claim_type) GROUP BY date(c.occurred_at), ct.label ORDER BY time"
+        }
+      ],
+      "fieldConfig": { "defaults": { "custom": { "drawStyle": "bars", "stacking": { "mode": "normal" }, "fillOpacity": 60 } }, "overrides": [] },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      }
+    },
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Claims by status",
+      "gridPos": { "h": 9, "w": 10, "x": 14, "y": 4 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT CASE status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' WHEN 'resolved' THEN 'Resolved' WHEN 'waived' THEN 'Waived' ELSE status END AS status, COUNT(*) AS claims FROM claims WHERE datetime(occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(occurred_at) <= datetime($__to / 1000, 'unixepoch') AND claim_type_id IN ($claim_type) GROUP BY status ORDER BY claims DESC"
+        }
+      ],
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": {
+        "pieType": "donut",
+        "displayLabels": ["name", "value"],
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      }
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Top drivers by claims",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT d.name AS driver, COUNT(*) AS claims FROM claims c JOIN drivers d ON d.id = c.driver_id WHERE datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') AND c.claim_type_id IN ($claim_type) GROUP BY d.id ORDER BY claims DESC LIMIT 10"
+        }
+      ],
+      "fieldConfig": { "defaults": { "color": { "mode": "continuous-BlPu" }, "min": 0 }, "overrides": [] },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Claim types",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT ct.label AS claim_type, COUNT(c.id) AS claims, SUM(CASE WHEN c.status IN ('recorded', 'warning_sent', 'fee_applied') THEN 1 ELSE 0 END) AS open, COALESCE(SUM(c.fee_amount_cents), 0) / 100.0 AS fees_usd FROM claim_types ct LEFT JOIN claims c ON c.claim_type_id = ct.id AND datetime(c.occurred_at) >= datetime($__from / 1000, 'unixepoch') AND datetime(c.occurred_at) <= datetime($__to / 1000, 'unixepoch') WHERE ct.id IN ($claim_type) GROUP BY ct.id ORDER BY claims DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "fees_usd" }, "properties": [{ "id": "unit", "value": "currencyUSD" }] }
+        ]
+      },
+      "options": { "showHeader": true, "cellHeight": "sm" }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Claims needing action",
+      "description": "Open claims, oldest first. Next step: send warning, apply fee, or resolve.",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 21 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT c.id AS claim, d.name AS driver, ct.label AS claim_type, c.order_reference AS order_ref, c.occurred_at AS occurred, CASE c.status WHEN 'recorded' THEN 'Recorded' WHEN 'warning_sent' THEN 'Warning sent' WHEN 'fee_applied' THEN 'Fee applied' END AS status, c.fee_amount_cents / 100.0 AS fee_usd FROM claims c JOIN drivers d ON d.id = c.driver_id JOIN claim_types ct ON ct.id = c.claim_type_id WHERE c.status IN ('recorded', 'warning_sent', 'fee_applied') AND c.claim_type_id IN ($claim_type) ORDER BY c.occurred_at ASC LIMIT 200"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "fee_usd" }, "properties": [{ "id": "unit", "value": "currencyUSD" }] }
+        ]
+      },
+      "options": { "showHeader": true, "cellHeight": "sm", "footer": { "show": false } }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Failed emails",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 30 },
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "claim-sqlite" },
+          "queryType": "table",
+          "rawQuery": true,
+          "format": "table",
+          "rawQueryString": "SELECT e.created_at AS created, e.claim_id AS claim, d.name AS driver, e.to_address AS to_address, e.transport AS transport, e.error AS error FROM emails e JOIN drivers d ON d.id = e.driver_id WHERE e.status = 'failed' ORDER BY e.created_at DESC LIMIT 200"
+        }
+      ],
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true, "cellHeight": "sm" }
+    }
+  ]
+}
