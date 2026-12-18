@@ -58,10 +58,10 @@ a:hover .arrow{transform:translateX(3px)}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .hdr .w{display:flex;align-items:center;gap:36px;height:76px}
-.brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand svg{width:46px;height:auto}
-.brand .wm{display:flex;flex-direction:column;font-family:"Montserrat",var(--display);font-weight:700;font-size:15px;letter-spacing:.17em;line-height:1.15}
-.brand .wm i{display:block;height:1.5px;background:currentColor;margin:3px 0}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand svg{width:52px;height:auto}
+.brand .wm{display:flex;flex-direction:column;font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:16px;letter-spacing:.12em;line-height:1.05;text-transform:uppercase}
+.brand .wm i{display:block;align-self:flex-start;width:6.6em;height:2.5px;background:currentColor;margin:4px 0 3px}
 .nav{display:flex;gap:30px;margin-left:auto;font-weight:500;font-size:15.5px}
 .nav a{position:relative;padding:6px 0;color:#2e2e33}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
