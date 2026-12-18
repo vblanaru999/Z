@@ -338,7 +338,7 @@ h3,blockquote{text-wrap:balance}
 .logos .lhead{padding-block:0 18px}
 .logos .lhead p{font-size:14px;color:var(--mute)}
 .marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{list-style:none;display:flex;flex:none;align-items:center;gap:88px;padding-right:88px;animation:marq 38s linear infinite}
+.marquee .track{list-style:none;display:flex;flex:none;align-items:center;gap:88px;padding-right:88px;animation:marq 52s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .marquee li{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#86868c;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.01em}
 .marquee svg{height:30px;width:auto;fill:#86868c}
