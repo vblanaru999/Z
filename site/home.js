@@ -1,45 +1,19 @@
 (() => {
-  const slides = [
-    {
-      eyebrow: "Integrated Warehousing & Transportation Solutions",
-      title: "One Partner. From Warehousing to Final Delivery.",
-      desc: "One team for storage, fulfillment, and transportation—so your freight moves from the rack to the door without handoffs.",
-    },
-    {
-      eyebrow: "Flexible Transportation for Every Shipment",
-      title: "The Right Vehicle for Your Delivery.",
-      desc: "From box trucks to last-mile vans, we match the equipment to the freight—daily lanes, dedicated drivers, and clear ETAs.",
-    },
-    {
-      eyebrow: "Final Delivery & Last-Mile Solutions",
-      title: "From Cartons to Full Loads.",
-      desc: "Residential, commercial, and facility deliveries with trained crews who treat every stop like it belongs to their own route.",
-    },
-    {
-      eyebrow: "Smart Warehousing & Inventory Control",
-      title: "Carton-Level Accuracy.",
-      desc: "Barcode scanning and carton-level tracking keep inventory tight and fulfillment accurate across every dock and aisle.",
-    },
-  ];
-
   const INTERVAL = 7000;
   const hero = document.querySelector(".hero");
   if (!hero) return;
 
   const slideEls = [...hero.querySelectorAll(".hero-slide")];
-  const copy = document.getElementById("hero-copy");
-  const eyebrow = document.getElementById("hero-eyebrow");
-  const title = document.getElementById("hero-title");
-  const desc = document.getElementById("hero-desc");
   const dotsWrap = hero.querySelector(".hero-dots");
   const progress = hero.querySelector(".hero-progress");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const count = slideEls.length;
 
   let index = 0;
   let timer = null;
   let paused = false;
 
-  slides.forEach((_, i) => {
+  for (let i = 0; i < count; i += 1) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.setAttribute("role", "tab");
@@ -47,24 +21,8 @@
     if (i === 0) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => go(i, true));
     dotsWrap.appendChild(btn);
-  });
-  const dots = [...dotsWrap.querySelectorAll("button")];
-
-  function setCopy(i) {
-    const s = slides[i];
-    const apply = () => {
-      eyebrow.textContent = s.eyebrow;
-      title.textContent = s.title;
-      desc.textContent = s.desc;
-      copy.classList.remove("is-switching");
-    };
-    if (reduceMotion) {
-      apply();
-      return;
-    }
-    copy.classList.add("is-switching");
-    window.setTimeout(apply, 280);
   }
+  const dots = [...dotsWrap.querySelectorAll("button")];
 
   function restartProgress() {
     if (!progress || reduceMotion) return;
@@ -74,13 +32,12 @@
   }
 
   function go(i, user) {
-    index = (i + slides.length) % slides.length;
+    index = (i + count) % count;
     slideEls.forEach((el, n) => el.classList.toggle("is-active", n === index));
     dots.forEach((d, n) => {
       if (n === index) d.setAttribute("aria-current", "true");
       else d.removeAttribute("aria-current");
     });
-    setCopy(index);
     restartProgress();
     if (user) arm();
   }
