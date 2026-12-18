@@ -448,16 +448,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(180deg, transparent 35%, rgba(5,31,56,.88));
   pointer-events: none;
 }
-.home .tile .t,
-.home .tile .no { position: relative; z-index: 2; }
+.home .tile:hover img { transform: scale(1.05); }
+.home .tile .t {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+}
 .home .tile .no {
   position: absolute;
   z-index: 2;
-}
-.home .tile:hover img { transform: scale(1.05); }
-.home .tile .t { padding: 22px; }
-.home .tile .no {
-  top: 16px; left: 16px;
+  top: 16px;
+  left: 16px;
   font-family: var(--display);
   font-size: 13px;
   letter-spacing: .08em;
