@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 40" aria-hidden="true">
+  <rect x="2" y="6" width="26" height="26" rx="5" fill="#ffffff"/>
+  <path d="M9 19h12M15 13v12" fill="none" stroke="#0c0c0d" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="38" y="27" font-family="Arial Black, Helvetica, sans-serif" font-size="20" font-weight="800" letter-spacing="1.2" fill="#ffffff">Flex</text>
+</svg>

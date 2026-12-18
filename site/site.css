@@ -342,6 +342,10 @@ h3,blockquote{text-wrap:balance}
 .marquee:hover .track{animation-play-state:paused}
 .marquee li{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#86868c;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.01em}
 .marquee svg{height:30px;width:auto;fill:#86868c}
+.marquee img.logo{height:30px;width:auto;display:block;opacity:.85;object-fit:contain}
+.marquee li.logo-wide img.logo{height:28px;min-width:90px}
+.marquee li.logo-mark img.logo{height:30px;min-width:70px}
+.marquee li:hover img.logo{opacity:1}
 @keyframes marq{to{transform:translateX(-100%)}}
 @media(max-width:700px){.marquee .track{gap:56px;padding-right:56px}.marquee li{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.marquee{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}.marquee .track{animation:none}.marquee .track[aria-hidden]{display:none}}
@@ -409,6 +413,7 @@ body:has(.hdr.over) main{margin-top:0}
 .logos .lhead p{color:rgba(255,255,255,.5);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
 .marquee li{color:rgba(255,255,255,.62)}
 .marquee svg{fill:rgba(255,255,255,.62)}
+.marquee img.logo{opacity:.62;filter:none}
 .contact-page .logos{background:#fff}
 
 /* calmer section rhythm */
@@ -689,6 +694,9 @@ input,select,textarea{border-radius:var(--r)!important}
   .marquee .track{gap:44px;padding-right:44px}
   .marquee li{font-size:16px;gap:7px;color:rgba(255,255,255,.5)}
   .marquee svg{height:19px;fill:rgba(255,255,255,.5)}
+  .marquee img.logo{height:18px;opacity:.5}
+  .marquee li.logo-wide img.logo{height:16px}
+  .marquee li.logo-mark img.logo{height:22px}
 }
 
 /* ---- motion components ---- */
@@ -732,7 +740,7 @@ input,select,textarea{border-radius:var(--r)!important}
 @keyframes shim{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 /* Marquee: pause and brighten on hover */
 .logos .marquee:hover .track{animation-play-state:paused}
-.marquee li{transition:color .3s}.marquee li:hover{color:#fff}.marquee li:hover svg{fill:#fff}
+.marquee li{transition:color .3s}.marquee li:hover{color:#fff}.marquee li:hover svg{fill:#fff}.marquee li:hover img.logo{opacity:1}
 /* Blur fade (Magic UI): sections resolve from a light blur */
 .rv{filter:blur(6px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease}
 .rv.in{filter:none}
