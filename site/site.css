@@ -343,6 +343,7 @@ h3,blockquote{text-wrap:balance}
 .marquee li{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#86868c;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.01em}
 .marquee svg{height:30px;width:auto;fill:#86868c}
 .marquee img.logo{height:30px;width:auto;display:block;opacity:.85;object-fit:contain}
+.marquee img.logo.logo-color{opacity:.95}
 .marquee li.logo-wide img.logo{height:28px;min-width:90px}
 .marquee li.logo-mark img.logo{height:30px;min-width:70px}
 .marquee li:hover img.logo{opacity:1}
