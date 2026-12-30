@@ -511,6 +511,115 @@
 }
 .df-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .df-check { display: flex; gap: 8px; align-items: center; margin: 6px 0; color: #444; }
+.df .df-help-title {
+  text-align: center;
+  margin: 0 0 48px;
+}
+.df-help-title span { color: var(--df-orange); }
+.df-signup-split {
+  padding: 8px 0 0;
+  align-items: start;
+  gap: 48px;
+}
+.df-signup-split > div:first-child { padding-top: 28px; }
+.df-signup-split h3 {
+  margin: 36px 0 12px;
+  color: #222;
+  font-size: 1.35rem;
+}
+.df-signup-split ul {
+  margin: 0 0 28px;
+  padding-left: 22px;
+  color: #555;
+}
+.df-signup-split li { margin: 6px 0; }
+.df-signup-split em { font-style: italic; font-weight: 700; color: #444; }
+.df-pair-btns {
+  display: flex;
+  width: min(100%, 420px);
+}
+.df-pair-btns a {
+  flex: 1;
+  background: var(--df-orange);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 12px 10px;
+}
+.df-pair-btns a:first-child {
+  border-radius: 8px 0 0 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+.df-pair-btns a:last-child { border-radius: 0 8px 8px 0; }
+.df-signup-side { text-align: center; }
+.df-signup-side img,
+.df-split .df-signup-side img {
+  width: min(280px, 80%);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin: 0 auto 18px;
+}
+.df-signup-side > p {
+  max-width: 420px;
+  margin: 0 auto 18px;
+  color: #666;
+}
+.df-signup-form {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.df-signup-form input:not([type="checkbox"]) {
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 2px;
+}
+.df-signup-form input::placeholder {
+  color: #9a9a9a;
+  opacity: 1;
+}
+.df-signup-choices {
+  display: grid;
+  gap: 8px;
+  padding: 4px 2px 2px;
+}
+.df-signup-choices label,
+.df-robot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #666;
+  font-size: 0.92rem;
+}
+.df-signup-choices input,
+.df-robot input {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: #777;
+}
+.df-robot {
+  width: min(100%, 304px);
+  align-items: center;
+  background: #f9f9f9;
+  border: 1px solid #d3d3d3;
+  border-radius: 3px;
+  padding: 14px 12px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.08);
+}
+.df-robot input {
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+}
+.df-signup-form .df-btn {
+  justify-self: start;
+  border-radius: 4px;
+  min-width: 110px;
+}
 .df-modal-back {
   position: fixed;
   inset: 0;
@@ -646,4 +755,8 @@
   .df-hex { width: 96px; height: 110px; font-size: 12px; padding: 18px 8px 12px; }
   .df-track { flex-direction: row; }
   .df-split img { height: 240px; }
+  .df-split .df-signup-side img { height: auto; }
+  .df-pair-btns { width: 100%; }
+  .df-signup-split > div:first-child { padding-top: 0; }
+  .df .df-help-title { margin-bottom: 28px; }
 }
