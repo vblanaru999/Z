@@ -44,8 +44,7 @@ export function SiteFooter() {
           <ContactForm />
         </div>
         <p className="df-note">
-          For immediate assistance please call our office. This site is a recreation of the public Delivery
-          Force marketing pages. Forms here do not send mail to the company.
+          For immediate assistance please call our office. Contact messages are sent to {COMPANY.email}.
         </p>
       </section>
       <p className="df-legal">© 2016-2026 All rights reserved. {COMPANY.legal}</p>
