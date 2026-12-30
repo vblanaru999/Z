@@ -4,7 +4,7 @@ export const COMPANY = {
   phone: "253.656.5787",
   phoneHref: "tel:+12536565787",
   email: "info@deliveryforce.net",
-  address: "19613 81st Ave South, Suite B, Kent, WA 98032",
+  address: "16400 Southcenter Pkwy #206, Seattle, WA 98188",
   hours: "Monday – Friday, 9am to 5pm, Pacific Time",
 };
 

@@ -31,9 +31,9 @@ export default function ContactPage() {
               </p>
               <iframe
                 className="df-map"
-                title="Map of the Kent office"
+                title="Map of the Seattle office"
                 loading="lazy"
-                src="https://maps.google.com/maps?q=19613%2081st%20Ave%20South%20Kent%20WA%2098032&z=14&output=embed"
+                src="https://maps.google.com/maps?q=16400%20Southcenter%20Pkwy%20%23206%20Seattle%20WA%2098188&z=14&output=embed"
               />
             </div>
             <div className="df-panel">
