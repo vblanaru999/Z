@@ -20,26 +20,20 @@ export function SignUpForm() {
   }
 
   return (
-    <form className="df-form-card" onSubmit={onSubmit}>
-      <div className="df-form-grid">
-        <input name="first" placeholder="First name" aria-label="First name" />
-        <input name="last" placeholder="Last name" aria-label="Last name" />
-      </div>
-      <input name="email" type="email" placeholder="Email" aria-label="Email" style={{ marginTop: 10 }} />
-      <input name="phone" placeholder="Phone" aria-label="Phone" style={{ marginTop: 10 }} />
-      <label className="df-check">
-        <input type="checkbox" name="ecommerce" /> E-Commerce parcels
-      </label>
-      <label className="df-check">
-        <input type="checkbox" name="retail" /> Retail delivery
-      </label>
-      <label className="df-check">
-        <input type="checkbox" name="dedicated" /> Dedicated route
-      </label>
-      <input name="start" placeholder="When Would You Like Us to Start" aria-label="Start date" />
+    <form className="df-signup-form" onSubmit={onSubmit}>
+      <input name="first" placeholder="First Name" aria-label="First Name" required />
+      <input name="last" placeholder="Last Name" aria-label="Last Name" />
+      <input name="email" type="email" placeholder="Email" aria-label="Email" required />
+      <input name="phone" placeholder="Phone Number" aria-label="Phone Number" />
+      <textarea
+        name="message"
+        aria-label="Delivery needs"
+        placeholder={"I would like Delivery Force to become our last mile delivery provider\nMy customer needs for our product to arrive next day.\nI would like your company act on behalf of ours and when delivering the package behave very professional."}
+      />
+      <input name="start" placeholder="When Would You Like Us to Start" aria-label="When Would You Like Us to Start" />
       {error ? <p className="df-error">{error}</p> : null}
       {sent ? <p className="df-success">Thanks. This demo form stays on the page and does not open an account.</p> : null}
-      <button type="submit" className="df-btn" style={{ marginTop: 12 }}>
+      <button type="submit" className="df-btn">
         Submit
       </button>
     </form>

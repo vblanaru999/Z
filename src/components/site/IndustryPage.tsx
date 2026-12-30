@@ -42,29 +42,34 @@ export function IndustryPage({ page }: { page: Industry }) {
         </div>
       </section>
       <section className="df-section gray">
-        <div className="df-wrap df-split" style={{ padding: 0 }}>
-          <div>
-            <h2>
-              Logistics Practices <span>To Help You</span>
-            </h2>
-            {page.practices.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-            <h3>Sign Up Process:</h3>
-            <ul>
-              <li>Sign up</li>
-              <li>Tell us your goals, wants, and needs</li>
-              <li>Educate us on your customers’ needs</li>
-              <li>Point out specifics about what you want from us</li>
-              <li>Set your desired start date</li>
-            </ul>
-            <div className="df-actions" style={{ justifyContent: "flex-start" }}>
-              <Link href="/contact-us" className="df-btn">
-                {page.ctaLabel}
-              </Link>
+        <div className="df-wrap">
+          <h2 className="df-help-title">
+            <span>Logistics Practices</span> To Help You
+          </h2>
+          <div className="df-split df-signup-split">
+            <div>
+              {page.practices.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+              <h3>Sign Up Process:</h3>
+              <ul>
+                <li>Sign up</li>
+                <li>Tell us your goals, wants, and needs</li>
+                <li>Educate us on your customers’ needs</li>
+                <li>Point out specifics about what you want from us</li>
+                <li>Set your desired start date</li>
+              </ul>
+              <div className="df-pair-btns">
+                <Link href="/savings-calculator">Savings Calculator</Link>
+                <Link href="/big-shipping-advantages">Compare Shippers</Link>
+              </div>
+            </div>
+            <div className="df-signup-side">
+              <img src="/site/logo.png" alt="Delivery Force" />
+              <p>Get set up now, before the season starts, so your peak packages get delivered on time.</p>
+              <SignUpForm />
             </div>
           </div>
-          <SignUpForm />
         </div>
       </section>
       <ComparisonTable />
