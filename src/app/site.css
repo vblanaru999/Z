@@ -511,7 +511,7 @@
 }
 .df-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .df-check { display: flex; gap: 8px; align-items: center; margin: 6px 0; color: #444; }
-.df-help-title {
+.df .df-help-title {
   text-align: center;
   margin: 0 0 48px;
 }
@@ -728,5 +728,5 @@
   .df-split .df-signup-side img { height: auto; }
   .df-pair-btns { width: 100%; }
   .df-signup-split > div:first-child { padding-top: 0; }
-  .df-help-title { margin-bottom: 32px; }
+  .df .df-help-title { margin-bottom: 28px; }
 }
