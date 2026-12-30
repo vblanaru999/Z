@@ -47,7 +47,7 @@
 .df-header-inner {
   max-width: 1180px;
   margin: 0 auto;
-  min-height: 72px;
+  min-height: 92px;
   padding: 8px 20px;
   display: flex;
   align-items: center;
@@ -56,19 +56,13 @@
 .df-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
   text-decoration: none;
   color: inherit;
 }
-.df-logo svg { width: 64px; height: 44px; }
-.df-wordmark {
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  color: #1a1a1a;
-  font-size: 1.15rem;
+.df-logo img {
+  width: auto;
+  height: 76px;
 }
-.df-wordmark em { color: var(--df-orange); font-style: italic; }
 .df-nav {
   margin-left: auto;
   display: flex;
@@ -640,6 +634,7 @@
   .df-features, .df-features.three, .df-split, .df-contact-grid, .df-savings, .df-save-grid, .df-news, .df-form-grid, .df-locations, .df-stats {
     grid-template-columns: 1fr;
   }
+  .df-logo img { height: 62px; }
   .df-hero { min-height: 280px; }
   .df-hex { width: 96px; height: 110px; font-size: 12px; padding: 18px 8px 12px; }
   .df-track { flex-direction: row; }
