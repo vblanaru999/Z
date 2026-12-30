@@ -48,9 +48,22 @@ export function IndustryPage({ page }: { page: Industry }) {
           </h2>
           <div className="df-split df-signup-split">
             <div>
-              {page.practices.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
+              {page.slug === "ecommerce" ? (
+                <>
+                  <p>
+                    From Shipment to next delivery up, to package delivered with{" "}
+                    <em>picture proof of delivery</em>, your customers will know where their Parcel is at
+                    from start to finish. And all the information will be available to you via Integration.
+                  </p>
+                  <p>
+                    We have the <em>expertise</em> and <em>capacity</em> to handle your Peak Season
+                    shipments and with <em>NO Peak Surcharges!</em> Don’t be stranded without delivery
+                    options this peak season.
+                  </p>
+                </>
+              ) : (
+                page.practices.map((text) => <p key={text}>{text}</p>)
+              )}
               <h3>Sign Up Process:</h3>
               <ul>
                 <li>Sign up</li>
