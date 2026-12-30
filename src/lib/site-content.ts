@@ -1,8 +1,8 @@
 export const COMPANY = {
   name: "Delivery Force",
   legal: "Delivery Force Corp.",
-  phone: "253.656.5787",
-  phoneHref: "tel:+12536565787",
+  phone: "253.399.3654",
+  phoneHref: "tel:+12533993654",
   email: "info@deliveryforce.net",
   address: "16400 Southcenter Pkwy #206, Seattle, WA 98188",
   hours: "Monday – Friday, 9am to 5pm, Pacific Time",

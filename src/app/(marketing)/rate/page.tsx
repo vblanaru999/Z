@@ -11,7 +11,7 @@ export default function RatePage() {
         </h1>
         <p>
           Tell us the pickup city, the daily volume, and whether the work is same-day or next-day. This demo
-          form stays on the page. For a live quote, call 253.656.5787.
+          form stays on the page. For a live quote, call 253.399.3654.
         </p>
         <SignUpForm />
       </div>
