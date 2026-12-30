@@ -1,16 +1,16 @@
 import Link from "next/link";
+import "./site.css";
 
 export default function NotFound() {
   return (
-    <>
-      <p className="kicker">Missing</p>
-      <h1>That record is not on file.</h1>
-      <p className="lede">It may have been a bad link. The board is still here.</p>
-      <p>
-        <Link href="/" className="button primary">
-          Back to open claims
+    <div className="df">
+      <section className="df-section df-center">
+        <h1 className="df-page-title">Page not found</h1>
+        <p>That address is not on this site.</p>
+        <Link href="/" className="df-btn">
+          Back to tracking
         </Link>
-      </p>
-    </>
+      </section>
+    </div>
   );
 }
