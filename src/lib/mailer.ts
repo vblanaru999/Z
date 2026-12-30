@@ -6,6 +6,7 @@ export type EmailMessage = {
   to: string;
   subject: string;
   text: string;
+  replyTo?: string;
 };
 
 export type SendResult =
@@ -43,6 +44,7 @@ export type Smtp2GoRequest = {
   to: string[];
   subject: string;
   textBody: string;
+  replyTo?: string;
 };
 
 export type Smtp2GoSender = (request: Smtp2GoRequest) => Promise<{ emailId: string }>;
@@ -148,6 +150,9 @@ export async function sendWithSmtp2Go(
         to: request.to,
         subject: request.subject,
         text_body: request.textBody,
+        ...(request.replyTo
+          ? { custom_headers: [{ header: "Reply-To", value: request.replyTo }] }
+          : {}),
       }),
     });
   } catch (error) {
@@ -216,6 +221,7 @@ export async function deliverWithNodemailer(
     to: message.to,
     subject: message.subject,
     text: message.text,
+    replyTo: message.replyTo,
   });
 }
 
@@ -236,6 +242,7 @@ export function createMailer(env: Env, deliverOrDeps: SmtpDelivery | MailerDeps 
             to: [message.to],
             subject: message.subject,
             textBody: message.text,
+            replyTo: message.replyTo,
           });
           return { transport: "smtp2go", status: "sent", emailId };
         } catch (error) {

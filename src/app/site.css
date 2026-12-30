@@ -496,6 +496,13 @@
 .df-save-col p { margin: 10px 0 0; color: #666; }
 
 .df-stack-form { display: grid; gap: 10px; }
+.df-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .df-form-card, .df-panel {
   background: #fff;
   border-radius: 8px;

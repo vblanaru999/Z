@@ -223,4 +223,26 @@ describe("mailer", () => {
       }),
     ).toThrow(/SMTP_PORT/);
   });
+
+  it("adds a Reply-To header when the contact form includes one", async () => {
+    await sendWithSmtp2Go(
+      {
+        apiKey: "test-key",
+        sender: "desk@example.com",
+        to: ["info@deliveryforce.net"],
+        subject: "Contact Our Office from Alex Rivera",
+        textBody: "Need a next-day route.",
+        replyTo: "alex@example.com",
+      },
+      async (_url, init) => {
+        const body = JSON.parse(String(init?.body));
+        expect(body.to).toEqual(["info@deliveryforce.net"]);
+        expect(body.custom_headers).toEqual([{ header: "Reply-To", value: "alex@example.com" }]);
+        return new Response(
+          JSON.stringify({ data: { succeeded: 1, failed: 0, email_id: "id-reply" } }),
+          { status: 200 },
+        );
+      },
+    );
+  });
 });
