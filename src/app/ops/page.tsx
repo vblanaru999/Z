@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ClaimsTable } from "../components/ClaimsTable";
-import { EmailBadge } from "../components/StatusBadge";
-import { PageHeader } from "../components/PageHeader";
-import { dashboardStats, listClaims, listRecentEmails } from "../lib/claims";
-import { getDb } from "../lib/db";
-import { formatWhen } from "../lib/format";
+import { ClaimsTable } from "../../components/ClaimsTable";
+import { EmailBadge } from "../../components/StatusBadge";
+import { PageHeader } from "../../components/PageHeader";
+import { dashboardStats, listClaims, listRecentEmails } from "../../lib/claims";
+import { getDb } from "../../lib/db";
+import { formatWhen } from "../../lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Open claims" };

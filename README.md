@@ -1,6 +1,8 @@
-# Claim
+# Delivery Force site and Claim
 
-Claim is a small operations app for delivery procedure misses. A person records what a driver did incorrectly, sends a formal warning email, and can later apply the fee already stored on that driver's contract.
+The public pages recreate the Delivery Force marketing site: tracking, industry pages, rate comparison, savings calculator, news, careers, and contact. Sample tracking numbers are `DF-1001`, `DF-1002`, and `DF-1003`. Forms stay on the page and do not send email.
+
+Claim is the operations app for delivery procedure misses. Open it at `/ops`. A person records what a driver did incorrectly, sends a formal warning email, and can later apply the fee already stored on that driver's contract.
 
 Data entry is manual. Each claim has a `source`: `manual` today, with `xcelerator` reserved for a later import. This app does not talk to Xcelerator.
 
@@ -14,7 +16,7 @@ npm test
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The database is created at `data/claim.db` on first use, with the three claim types already loaded. There is no login.
+Open [http://localhost:3000](http://localhost:3000) for the marketing site, or [http://localhost:3000/ops](http://localhost:3000/ops) for Claim. The database is created at `data/claim.db` on first use, with the three claim types already loaded. There is no login.
 
 Optional sample drivers and one recorded claim:
 

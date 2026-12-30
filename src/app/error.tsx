@@ -8,13 +8,12 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <>
-      <p className="kicker">Problem</p>
+    <div style={{ padding: 32, fontFamily: "sans-serif" }}>
       <h1>Something went wrong.</h1>
-      <p className="lede">{error.message || "The page could not be loaded."}</p>
-      <button type="button" className="button primary" onClick={() => reset()}>
+      <p>{error.message || "The page could not be loaded."}</p>
+      <button type="button" onClick={() => reset()}>
         Try again
       </button>
-    </>
+    </div>
   );
 }
